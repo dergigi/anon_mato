@@ -4,6 +4,7 @@
   "private": true,
   "description": "anon&mato — a hex-grid game napp (repo keeps the old working name thrive)",
   "scripts": {
+    "build": "node tools/build-web.mjs",
     "dev": "bun tools/serve.mjs",
     "napp": "bun tools/build-napp.mjs",
     "test": "bun test --timeout 30000 test/sim.test.js",

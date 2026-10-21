@@ -16,6 +16,24 @@ bun run dev
 
 http://127.0.0.1:4321
 
+## Deploy
+
+`bun run build` packages the game and linked workshop pages into `dist/`.
+Vercel uses `vercel.json` to run this build without installing dependencies.
+Deploy production with `npx vercel@latest --prod` (project: `anon-mato`, scope: `dergigis-projects`).
+Custom domain: https://anon.dergigi.com.
+
+This deployment fork lives at https://github.com/dergigi/anon_mato and follows
+https://github.com/eskema/anon_mato. The `Sync upstream daily` GitHub Actions
+workflow checks upstream `main` daily at 06:17 UTC (GitHub may delay scheduled runs).
+It merges changes, builds and tests them, then pushes to this fork's `main`,
+which is connected to the Vercel production project. Merge conflicts or failed
+checks stop the sync without changing production. The workflow also supports
+manual runs from the Actions tab.
+
+GitHub can disable scheduled workflows in public repositories after 60 days
+without repository activity; re-enable the workflow in Actions if that happens.
+
 ## Docs
 
 [DESIGN.md](DESIGN.md) — what runs, and why.

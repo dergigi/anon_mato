@@ -1,0 +1,56 @@
+name: Sync upstream daily
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'dergigi/anon_mato'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge upstream changes
+        id: merge
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote add upstream https://github.com/eskema/anon_mato.git
+          git fetch upstream main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'Already up to date with upstream.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git merge --no-edit upstream/main
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+      - uses: oven-sh/setup-bun@v2
+        if: steps.merge.outputs.changed == 'true'
+        with:
+          bun-version: '1.3.14'
+
+      - name: Build and test before publishing
+        if: steps.merge.outputs.changed == 'true'
+        run: |
+          bun run build
+          bun run test
+
+      - name: Push updates for Vercel deployment
+        if: steps.merge.outputs.changed == 'true'
+        run: |
+          git push origin HEAD:main
+          echo 'Merged upstream changes into main; Vercel deploys the updated branch.' >> "$GITHUB_STEP_SUMMARY"
