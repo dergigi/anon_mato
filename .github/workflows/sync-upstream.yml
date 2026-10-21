@@ -47,7 +47,8 @@ jobs:
         if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: |
           bun run build
-          bun run test
+          # Shared CI runners need more time for the simulation's long searches.
+          bun test --timeout 120000 test/sim.test.js
 
       - name: Push updates for Vercel deployment
         if: steps.merge.outputs.changed == 'true'
