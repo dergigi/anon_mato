@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL("..", import.meta.url))
 const out = join(root, "dist")
 const files = [
   "index.html", "metadata.json", "guide.html", "styles.html", "world.html",
-  "VISION.md", "fonts", "lib", "lab/animate.html", "lab/bench.css",
+  "VISION.md", "fonts", "lib", "social", "lab/animate.html", "lab/bench.css",
   "lab/bench.js", "lab/animations.js", "lab/menu-scene.js",
 ]
 
