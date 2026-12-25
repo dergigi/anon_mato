@@ -35,7 +35,7 @@ jobs:
             echo 'Already up to date with upstream.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git merge --no-edit upstream/main
+          git merge upstream/main -m "chore: sync upstream main"
           echo 'changed=true' >> "$GITHUB_OUTPUT"
 
       - uses: oven-sh/setup-bun@v2
@@ -55,11 +55,3 @@ jobs:
         run: |
           git push origin HEAD:main
           echo 'Merged upstream changes into main.' >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Request production deployment
-        env:
-          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
-        run: |
-          test -n "$DEPLOY_HOOK"
-          curl --fail --silent --show-error --max-time 60 --request POST "$DEPLOY_HOOK"
-          echo 'Requested a Vercel production deployment of main.' >> "$GITHUB_STEP_SUMMARY"

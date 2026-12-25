@@ -5,13 +5,12 @@ import { join } from "node:path"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
 const out = join(root, "dist")
-const files = [
-  "index.html", "metadata.json", "guide.html", "styles.html", "world.html",
-  "VISION.md", "fonts", "lib", "social", "lab/animate.html", "lab/bench.css",
-  "lab/bench.js", "lab/animations.js", "lab/menu-scene.js",
-]
+// Use upstream's dependency walker so new pages and runtime assets ship too.
+await import("./build-napp.mjs")
+const files = ["social", "VISION.md"]
 
 rmSync(out, { recursive: true, force: true })
+cpSync(join(root, "napp"), out, { recursive: true })
 for (const file of files) {
   const dest = join(out, file)
   mkdirSync(join(dest, ".."), { recursive: true })
