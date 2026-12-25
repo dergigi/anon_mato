@@ -9,6 +9,9 @@ Releases use Semantic Versioning; unreleased changes do not imply a version bump
 - Integrate nine upstream commits through `0ecfed4`: expanded exploration,
   GPU rendering, equipment and crafting, boats and kayaks, and revised sleep rules.
 
+### Changed
+- Report simulation test failures as warnings during upstream sync. A successful build is still required.
+
 ### Fixed
 - Preserve fork deployment settings and social sharing metadata during upstream merges.
 - Build the website from upstream’s asset dependency walker, including the service worker and clock page.

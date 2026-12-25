@@ -29,7 +29,8 @@ workflow checks upstream `main` daily at 06:17 UTC (GitHub may delay scheduled r
 It merges changes, builds and tests them, then pushes to this fork's `main`,
 which is connected to the Vercel production project. Vercel deploys pushes to
 `main`; unchanged daily checks do not request duplicate deployments.
-Merge conflicts or failed checks stop the sync without changing production.
+Merge conflicts and failed builds stop the sync. Simulation test failures appear
+as warnings in GitHub Actions and in the run summary. They do not block updates.
 The workflow also supports manual runs from the Actions tab.
 
 GitHub can disable scheduled workflows in public repositories after 60 days

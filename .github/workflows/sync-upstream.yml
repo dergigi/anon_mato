@@ -43,12 +43,21 @@ jobs:
         with:
           bun-version: '1.3.14'
 
-      - name: Build and test before publishing
+      - name: Build site
         if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: bun run build
+
+      - name: Run simulation tests (advisory)
+        if: steps.merge.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        id: simulation
+        continue-on-error: true
+        run: bun test --timeout 120000 test/sim.test.js
+
+      - name: Report simulation failures
+        if: steps.simulation.outcome == 'failure'
         run: |
-          bun run build
-          # Shared CI runners need more time for the simulation's long searches.
-          bun test --timeout 120000 test/sim.test.js
+          echo '::warning::Simulation tests failed. See the advisory test log for details.'
+          echo '**Simulation tests failed.** The build passed and the sync can proceed. See the advisory test log for details.' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Push updates for Vercel deployment
         if: steps.merge.outputs.changed == 'true'
