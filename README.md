@@ -36,6 +36,15 @@ The workflow also supports manual runs from the Actions tab.
 GitHub can disable scheduled workflows in public repositories after 60 days
 without repository activity; re-enable the workflow in Actions if that happens.
 
+## Package
+
+```bash
+bun run napp
+```
+
+Builds `napp/` — the game and the playground's pages, nothing else — ready
+for the nostrapps launcher's folder picker.
+
 ## Docs
 
 [DESIGN.md](DESIGN.md) — what runs, and why.
